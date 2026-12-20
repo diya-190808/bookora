@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import type { Book } from "@/lib/catalogue";
 
@@ -17,7 +18,7 @@ const LETTERS = "BOOKORA".split("");
 type AiPick = { book: Book; reason: string };
 
 /* ---------- Book cover: real cover when found, designed cover otherwise ---------- */
-function BookCover({ book, big = false }: { book: Book; big?: boolean }) {
+export function BookCover({ book, big = false }: { book: Book; big?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [url, setUrl] = useState<string | null>(null);
 
@@ -84,7 +85,7 @@ function BookCover({ book, big = false }: { book: Book; big?: boolean }) {
   );
 }
 
-function LangBadge({ language }: { language: string }) {
+export function LangBadge({ language }: { language: string }) {
   const c = LANG_STYLE[language]?.badge ?? GOLD;
   return (
     <span
@@ -158,6 +159,19 @@ export default function Home({ books }: { books: Book[] }) {
             "radial-gradient(1200px 600px at 50% -10%, #1F5A4C 0%, #0F2A24 45%, #0A1A17 100%)",
         }}
       >
+        {/* ---------- Menu ---------- */}
+        <nav className="mx-auto mb-8 flex max-w-7xl justify-center gap-3">
+          <span className="rounded-full px-7 py-3 text-lg font-bold text-[#0C1B18]" style={{ background: `linear-gradient(135deg, #FFD97A, ${GOLD})` }}>
+            Find a Book
+          </span>
+          <Link
+            href="/borrow"
+            className="rounded-full px-7 py-3 text-lg font-bold ring-1 ring-white/20 transition hover:bg-white/10"
+          >
+            Borrow
+          </Link>
+        </nav>
+
         {/* ---------- Title ---------- */}
         <header className="text-center">
           <motion.p
